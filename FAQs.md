@@ -1,3 +1,41 @@
+# Important Notice for NVIDIA and Extended-Uptime Users
+
+This notice covers two known issues that may affect Fan Hub users, particularly those running Linux systems for extended periods.
+
+## 1. NVIDIA GPU Diagnostic Error (`NVML: driver/library version mismatch`)
+
+If Fan Hub reports an NVML initialization failure, this is generally caused by a mismatch between the loaded NVIDIA kernel module and the installed NVIDIA userspace libraries.
+
+**Cause:** Your package manager updated the NVIDIA userspace libraries while the previous kernel module was still loaded in memory.
+
+**Fix:** Fully reboot your system to reload the matching kernel module and userspace libraries.
+
+This is a system-level NVIDIA driver issue, not a Fan Hub bug.
+
+## 2. Fan Calibration Drift After Extended Uptime
+
+**Symptom:** Motherboard fan RPM readings may temporarily report incorrect maximum values after extended system uptime. For example, a fan may report approximately 1000–1100 RPM at 100% duty cycle.
+
+**Behavior:** This appears to be a temporary telemetry calibration issue. In testing, readings have generally returned to normal within 1–2 hours after the symptom appears.
+
+**Status:** Fan Hub 1.6.0 and 1.6.1 address separate stability issues involving the GUI and background daemon. These releases do not eliminate the extended-uptime telemetry issue described here.
+
+Further improvements to reduce related notification spam are in development.
+
+**Immediate workaround:** Reboot your system.
+
+### Extended-Uptime Recommendation
+
+Recent testing has demonstrated that Fan Hub can operate for multiple days before these notification issues appear. However, the time before symptoms occur varies between hardware configurations, particularly between different Super I/O chips.
+
+For now, I recommend using Fan Hub when you need to adjust fan speeds for demanding workloads, such as gaming, rather than leaving it running continuously for extended periods.
+
+As a precaution, avoid leaving Fan Hub running for more than 24 hours at a time until further improvements are available.
+
+This is a precautionary recommendation, not a confirmed time limit. Different hardware configurations may experience these issues at different intervals.
+
+Thank you for your patience while I continue improving Fan Hub's extended-uptime behavior.
+
 ### Motherboard fan headers
 
 Any 3-pin or 4-pin fan plugged into a SYS\_FAN, CHA\_FAN, CPU\_FAN, or PUMP header is controllable if the board's SuperIO chip is supported by the kernel. Common chips:
