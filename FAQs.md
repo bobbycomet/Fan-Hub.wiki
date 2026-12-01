@@ -1,6 +1,6 @@
 # Important Notice for NVIDIA and Extended-Uptime Users
 
-> **NOTE:** Version 1.7.0 should fix this issue with fab rediscovery, but if you experience it, either completely close Fan Hub and reopen it, or for safety. reboot the system if needed.
+> **NOTE:** Version 1.7.0 should fix this issue with fan rediscovery, but if you experience it, either completely close Fan Hub and reopen it, or for safety. reboot the system if needed.
 
 This notice covers two known issues that may affect Fan Hub users, particularly those running Linux systems for extended periods.
 
